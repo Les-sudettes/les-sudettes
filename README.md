@@ -149,12 +149,13 @@ les-sudettes/
 | `users` | Comptes admin |
 | `event` | Les événements (titre, dates, prix, places, catégorie, statut…) |
 | `reservation` | Les réservations, liées à un événement (`id_event`) |
+| `session` | Les connexions admin en cours |
 | `gallery_photo` | Les photos de la galerie, liées ou non à un événement |
 | `contact_message` | Les messages du formulaire de contact |
 
 - Les **prix** sont stockés **en centimes** : `3500` = 35,00 €.
 - **Catégories** : `SPORT`, `FOOD`, `SOLIDAIRE`, `VOYAGE`.
-- **Statut d'un événement** : `DRAFT` (brouillon), `UPCOMING` (à venir), `OPEN` (réservable), `CLOSED`.
+- **Statut d'un événement** : `DRAFT` (brouillon), `UPCOMING` (à venir), `OPEN` (réservable), `CLOSED`, `CANCELLED` (annulé).
 
 **Modifier la base**
 
@@ -185,16 +186,21 @@ Quand vous ajoutez ou modifiez une route, mettez à jour ce tableau dans la mêm
 | GET | `/api/events` | Public | Liste des événements visibles (filtre : `?category=SPORT`) |
 | GET | `/api/events/:slug` | Public | Détail d'un événement + places restantes |
 | GET | `/api/events/admin/all` | Admin | Tous les événements, brouillons compris |
+| GET | `/api/events/admin/at-risk` | Admin | Événements à venir avec moins de `min_participants` inscrits payés |
 | POST | `/api/events` | Admin | Créer un événement |
 | PUT | `/api/events/:id` | Admin | Modifier un événement |
-| DELETE | `/api/events/:id` | Admin | Supprimer un événement |
+| POST | `/api/events/:id/cancel` | Admin | Annuler l'événement (`{"reason": "..."}`) : les clients payés passent en `REFUND_PENDING` |
+| DELETE | `/api/events/:id` | Admin | Supprimer un événement (refusé s'il a des réservations) |
 
 ### Réservations
 
 | Méthode | Route | Accès | Description |
 |---|---|---|---|
-| POST | `/api/reservations` | Public | Créer une réservation (bloque les places 15 min) |
-| GET | `/api/reservations` | Admin | Liste de toutes les réservations |
+| POST | `/api/reservations` | Public | Créer une réservation (bloque les places 15 min), renvoie le lien d'annulation |
+| GET | `/api/reservations/cancel/:token` | Public | Infos de la réservation + « sera remboursé ou non » |
+| POST | `/api/reservations/cancel/:token` | Public | Le client annule sa réservation |
+| GET | `/api/reservations` | Admin | Liste des réservations (filtre : `?status=REFUND_PENDING`) |
+| POST | `/api/reservations/:id/refunded` | Admin | Marquer un remboursement comme fait |
 | POST | `/api/stripe/webhook` | Stripe | Confirme le paiement, passe la réservation en `PAID` |
 
 ### Galerie
@@ -212,6 +218,12 @@ Quand vous ajoutez ou modifiez une route, mettez à jour ce tableau dans la mêm
 | POST | `/api/contact` | Public | Envoyer un message |
 | GET | `/api/contact` | Admin | Liste des messages reçus |
 
+### Instagram
+
+| Méthode | Route | Accès | Description |
+|---|---|---|---|
+| GET | `/api/instagram` | Public | Lien du compte + les 2 derniers posts (si `INSTAGRAM_ACCESS_TOKEN` est rempli, mis en cache 1 h) |
+
 ### Authentification admin
 
 | Méthode | Route | Accès | Description |
@@ -219,6 +231,37 @@ Quand vous ajoutez ou modifiez une route, mettez à jour ce tableau dans la mêm
 | POST | `/api/auth/login` | Public | Connexion (email + mot de passe), crée le cookie de session |
 | POST | `/api/auth/logout` | Admin | Déconnexion |
 | GET | `/api/auth/me` | Admin | Infos de l'admin connecté |
+
+Créer un compte admin : `npm run admin:create` (le script demande l'email et le mot de passe).
+
+---
+
+## Annulations et remboursements
+
+- Après sa réservation, le client reçoit un lien secret : `/annuler/<token>`.
+- Il annule **au moins 48 h avant** le début → réservation en `REFUND_PENDING` (à rembourser).
+- Il annule **à moins de 48 h** → réservation en `CANCELLED`, sa place est libérée, **pas de remboursement**.
+- Chaque événement a un minimum de participants (`min_participants`, 5 par défaut).
+  S'il n'est pas atteint, l'admin le voit dans `/api/events/admin/at-risk` et peut annuler l'événement
+  avant la limite des 48 h : **tous** les clients payés passent en `REFUND_PENDING`.
+- Tant que Stripe n'est pas branché, le remboursement se fait à la main puis l'admin appelle
+  `POST /api/reservations/:id/refunded` (statut `REFUNDED`).
+
+| Statut réservation | Signification |
+|---|---|
+| `PENDING` | en attente de paiement (bloque les places 15 min) |
+| `PAID` | payée |
+| `CANCELLED` | annulée, pas de remboursement |
+| `REFUND_PENDING` | annulée, remboursement à faire |
+| `REFUNDED` | remboursée |
+
+## Sécurité
+
+- Routes admin protégées par une session (cookie `httpOnly`, `sameSite=strict`, `secure` en production).
+- Mots de passe hachés avec `scrypt`, jamais stockés en clair.
+- Limite de tentatives : connexion 5 / 15 min, réservations 10 / 15 min, toute l'API 300 / 15 min par IP.
+- Toutes les données reçues sont vérifiées avec `zod` ; le prix d'une réservation est calculé par le serveur.
+- `helmet` (en-têtes de sécurité), CORS limité à `FRONTEND_URL`, requêtes JSON limitées à 20 ko.
 
 ### Exemple : créer une réservation
 

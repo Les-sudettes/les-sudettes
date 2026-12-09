@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Session: 'Session',
   Event: 'Event',
   Reservation: 'Reservation',
   GalleryPhoto: 'GalleryPhoto',
@@ -86,6 +87,17 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const SessionScalarFieldEnum = {
+  id_session: 'id_session',
+  token_hash: 'token_hash',
+  id_user: 'id_user',
+  expires_at: 'expires_at',
+  created_at: 'created_at'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
 export const EventScalarFieldEnum = {
   id_event: 'id_event',
   title: 'title',
@@ -99,6 +111,8 @@ export const EventScalarFieldEnum = {
   description: 'description',
   lieu: 'lieu',
   nbr_place: 'nbr_place',
+  min_participants: 'min_participants',
+  cancel_reason: 'cancel_reason',
   level: 'level',
   created_at: 'created_at'
 } as const
@@ -116,6 +130,9 @@ export const ReservationScalarFieldEnum = {
   price: 'price',
   status: 'status',
   stripe_session_id: 'stripe_session_id',
+  cancel_token: 'cancel_token',
+  cancelled_at: 'cancelled_at',
+  refunded_at: 'refunded_at',
   created_at: 'created_at'
 } as const
 

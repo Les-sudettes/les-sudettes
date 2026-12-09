@@ -50,6 +50,9 @@ export type ReservationMinAggregateOutputType = {
   price: number | null
   status: $Enums.ReservationStatus | null
   stripe_session_id: string | null
+  cancel_token: string | null
+  cancelled_at: Date | null
+  refunded_at: Date | null
   created_at: Date | null
 }
 
@@ -63,6 +66,9 @@ export type ReservationMaxAggregateOutputType = {
   price: number | null
   status: $Enums.ReservationStatus | null
   stripe_session_id: string | null
+  cancel_token: string | null
+  cancelled_at: Date | null
+  refunded_at: Date | null
   created_at: Date | null
 }
 
@@ -76,6 +82,9 @@ export type ReservationCountAggregateOutputType = {
   price: number
   status: number
   stripe_session_id: number
+  cancel_token: number
+  cancelled_at: number
+  refunded_at: number
   created_at: number
   _all: number
 }
@@ -105,6 +114,9 @@ export type ReservationMinAggregateInputType = {
   price?: true
   status?: true
   stripe_session_id?: true
+  cancel_token?: true
+  cancelled_at?: true
+  refunded_at?: true
   created_at?: true
 }
 
@@ -118,6 +130,9 @@ export type ReservationMaxAggregateInputType = {
   price?: true
   status?: true
   stripe_session_id?: true
+  cancel_token?: true
+  cancelled_at?: true
+  refunded_at?: true
   created_at?: true
 }
 
@@ -131,6 +146,9 @@ export type ReservationCountAggregateInputType = {
   price?: true
   status?: true
   stripe_session_id?: true
+  cancel_token?: true
+  cancelled_at?: true
+  refunded_at?: true
   created_at?: true
   _all?: true
 }
@@ -231,6 +249,9 @@ export type ReservationGroupByOutputType = {
   price: number
   status: $Enums.ReservationStatus
   stripe_session_id: string | null
+  cancel_token: string | null
+  cancelled_at: Date | null
+  refunded_at: Date | null
   created_at: Date
   _count: ReservationCountAggregateOutputType | null
   _avg: ReservationAvgAggregateOutputType | null
@@ -267,6 +288,9 @@ export type ReservationWhereInput = {
   price?: Prisma.IntFilter<"Reservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"Reservation"> | $Enums.ReservationStatus
   stripe_session_id?: Prisma.StringNullableFilter<"Reservation"> | string | null
+  cancel_token?: Prisma.StringNullableFilter<"Reservation"> | string | null
+  cancelled_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
+  refunded_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"Reservation"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
 }
@@ -281,6 +305,9 @@ export type ReservationOrderByWithRelationInput = {
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancel_token?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelled_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  refunded_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   event?: Prisma.EventOrderByWithRelationInput
 }
@@ -288,6 +315,7 @@ export type ReservationOrderByWithRelationInput = {
 export type ReservationWhereUniqueInput = Prisma.AtLeast<{
   id_reservation?: number
   stripe_session_id?: string
+  cancel_token?: string
   AND?: Prisma.ReservationWhereInput | Prisma.ReservationWhereInput[]
   OR?: Prisma.ReservationWhereInput[]
   NOT?: Prisma.ReservationWhereInput | Prisma.ReservationWhereInput[]
@@ -298,9 +326,11 @@ export type ReservationWhereUniqueInput = Prisma.AtLeast<{
   quantity?: Prisma.IntFilter<"Reservation"> | number
   price?: Prisma.IntFilter<"Reservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"Reservation"> | $Enums.ReservationStatus
+  cancelled_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
+  refunded_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"Reservation"> | Date | string
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
-}, "id_reservation" | "stripe_session_id">
+}, "id_reservation" | "stripe_session_id" | "cancel_token">
 
 export type ReservationOrderByWithAggregationInput = {
   id_reservation?: Prisma.SortOrder
@@ -312,6 +342,9 @@ export type ReservationOrderByWithAggregationInput = {
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancel_token?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelled_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  refunded_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.ReservationCountOrderByAggregateInput
   _avg?: Prisma.ReservationAvgOrderByAggregateInput
@@ -333,6 +366,9 @@ export type ReservationScalarWhereWithAggregatesInput = {
   price?: Prisma.IntWithAggregatesFilter<"Reservation"> | number
   status?: Prisma.EnumReservationStatusWithAggregatesFilter<"Reservation"> | $Enums.ReservationStatus
   stripe_session_id?: Prisma.StringNullableWithAggregatesFilter<"Reservation"> | string | null
+  cancel_token?: Prisma.StringNullableWithAggregatesFilter<"Reservation"> | string | null
+  cancelled_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Reservation"> | Date | string | null
+  refunded_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Reservation"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Reservation"> | Date | string
 }
 
@@ -344,6 +380,9 @@ export type ReservationCreateInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
   event: Prisma.EventCreateNestedOneWithoutReservationsInput
 }
@@ -358,6 +397,9 @@ export type ReservationUncheckedCreateInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -369,6 +411,9 @@ export type ReservationUpdateInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutReservationsNestedInput
 }
@@ -383,6 +428,9 @@ export type ReservationUncheckedUpdateInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -396,6 +444,9 @@ export type ReservationCreateManyInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -407,6 +458,9 @@ export type ReservationUpdateManyMutationInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -420,6 +474,9 @@ export type ReservationUncheckedUpdateManyInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -443,6 +500,9 @@ export type ReservationCountOrderByAggregateInput = {
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrder
+  cancel_token?: Prisma.SortOrder
+  cancelled_at?: Prisma.SortOrder
+  refunded_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -463,6 +523,9 @@ export type ReservationMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrder
+  cancel_token?: Prisma.SortOrder
+  cancelled_at?: Prisma.SortOrder
+  refunded_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -476,6 +539,9 @@ export type ReservationMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   stripe_session_id?: Prisma.SortOrder
+  cancel_token?: Prisma.SortOrder
+  cancelled_at?: Prisma.SortOrder
+  refunded_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
 
@@ -540,6 +606,9 @@ export type ReservationCreateWithoutEventInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -552,6 +621,9 @@ export type ReservationUncheckedCreateWithoutEventInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -594,6 +666,9 @@ export type ReservationScalarWhereInput = {
   price?: Prisma.IntFilter<"Reservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"Reservation"> | $Enums.ReservationStatus
   stripe_session_id?: Prisma.StringNullableFilter<"Reservation"> | string | null
+  cancel_token?: Prisma.StringNullableFilter<"Reservation"> | string | null
+  cancelled_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
+  refunded_at?: Prisma.DateTimeNullableFilter<"Reservation"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"Reservation"> | Date | string
 }
 
@@ -606,6 +681,9 @@ export type ReservationCreateManyEventInput = {
   price: number
   status?: $Enums.ReservationStatus
   stripe_session_id?: string | null
+  cancel_token?: string | null
+  cancelled_at?: Date | string | null
+  refunded_at?: Date | string | null
   created_at?: Date | string
 }
 
@@ -617,6 +695,9 @@ export type ReservationUpdateWithoutEventInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -629,6 +710,9 @@ export type ReservationUncheckedUpdateWithoutEventInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -641,6 +725,9 @@ export type ReservationUncheckedUpdateManyWithoutEventInput = {
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   stripe_session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancel_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelled_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refunded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -656,6 +743,9 @@ export type ReservationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   price?: boolean
   status?: boolean
   stripe_session_id?: boolean
+  cancel_token?: boolean
+  cancelled_at?: boolean
+  refunded_at?: boolean
   created_at?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reservation"]>
@@ -670,6 +760,9 @@ export type ReservationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   price?: boolean
   status?: boolean
   stripe_session_id?: boolean
+  cancel_token?: boolean
+  cancelled_at?: boolean
+  refunded_at?: boolean
   created_at?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reservation"]>
@@ -684,6 +777,9 @@ export type ReservationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   price?: boolean
   status?: boolean
   stripe_session_id?: boolean
+  cancel_token?: boolean
+  cancelled_at?: boolean
+  refunded_at?: boolean
   created_at?: boolean
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reservation"]>
@@ -698,10 +794,13 @@ export type ReservationSelectScalar = {
   price?: boolean
   status?: boolean
   stripe_session_id?: boolean
+  cancel_token?: boolean
+  cancelled_at?: boolean
+  refunded_at?: boolean
   created_at?: boolean
 }
 
-export type ReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_reservation" | "id_event" | "first_name" | "last_name" | "email" | "quantity" | "price" | "status" | "stripe_session_id" | "created_at", ExtArgs["result"]["reservation"]>
+export type ReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_reservation" | "id_event" | "first_name" | "last_name" | "email" | "quantity" | "price" | "status" | "stripe_session_id" | "cancel_token" | "cancelled_at" | "refunded_at" | "created_at", ExtArgs["result"]["reservation"]>
 export type ReservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
 }
@@ -727,6 +826,9 @@ export type $ReservationPayload<ExtArgs extends runtime.Types.Extensions.Interna
     price: number
     status: $Enums.ReservationStatus
     stripe_session_id: string | null
+    cancel_token: string | null
+    cancelled_at: Date | null
+    refunded_at: Date | null
     created_at: Date
   }, ExtArgs["result"]["reservation"]>
   composites: {}
@@ -1161,6 +1263,9 @@ export interface ReservationFieldRefs {
   readonly price: Prisma.FieldRef<"Reservation", 'Int'>
   readonly status: Prisma.FieldRef<"Reservation", 'ReservationStatus'>
   readonly stripe_session_id: Prisma.FieldRef<"Reservation", 'String'>
+  readonly cancel_token: Prisma.FieldRef<"Reservation", 'String'>
+  readonly cancelled_at: Prisma.FieldRef<"Reservation", 'DateTime'>
+  readonly refunded_at: Prisma.FieldRef<"Reservation", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"Reservation", 'DateTime'>
 }
     

@@ -20,40 +20,59 @@ enum EventStatus {
   UPCOMING  // "À venir"
   OPEN      // réservations ouvertes
   CLOSED    // terminé
+  CANCELLED // annulé par Les Sudettes (ex : moins de 5 inscrits)
 }
 
 enum ReservationStatus {
-  PENDING   // en attente de paiement
-  PAID
-  CANCELLED
+  PENDING        // en attente de paiement
+  PAID           // payée
+  CANCELLED      // annulée, sans remboursement
+  REFUND_PENDING // annulée, remboursement à faire
+  REFUNDED       // annulée et remboursée
 }
 
 model User {
-  id_user       Int      @id @default(autoincrement())
+  id_user       Int       @id @default(autoincrement())
   username      String?
-  email         String   @unique
+  email         String    @unique
   password_hash String
   name          String?
-  created_at    DateTime @default(now())
+  created_at    DateTime  @default(now())
+
+  sessions Session[]
 
   @@map("users")
 }
 
+// Une session = un admin connecté (le token est dans un cookie httpOnly)
+model Session {
+  id_session Int      @id @default(autoincrement())
+  token_hash String   @unique // on stocke le hash du token, jamais le token lui-même
+  id_user    Int
+  user       User     @relation(fields: [id_user], references: [id_user], onDelete: Cascade)
+  expires_at DateTime
+  created_at DateTime @default(now())
+
+  @@map("session")
+}
+
 model Event {
-  id_event    Int         @id @default(autoincrement())
-  title       String
-  slug        String      @unique
-  start_at    DateTime
-  end_at      DateTime?
-  price       Int         // en centimes : 3500 = 35 €
-  image       String?
-  status      EventStatus @default(DRAFT)
-  category    Category
-  description String
-  lieu        String
-  nbr_place   Int
-  level       String?
-  created_at  DateTime    @default(now())
+  id_event         Int         @id @default(autoincrement())
+  title            String
+  slug             String      @unique
+  start_at         DateTime
+  end_at           DateTime?
+  price            Int         // en centimes : 3500 = 35 €
+  image            String?
+  status           EventStatus @default(DRAFT)
+  category         Category
+  description      String
+  lieu             String
+  nbr_place        Int
+  min_participants Int         @default(5) // en dessous, l'événement risque d'être annulé
+  cancel_reason    String?     // raison affichée si l'événement est annulé
+  level            String?
+  created_at       DateTime    @default(now())
 
   reservations Reservation[]
   photos       GalleryPhoto[]
@@ -72,6 +91,9 @@ model Reservation {
   price             Int               // montant total en centimes
   status            ReservationStatus @default(PENDING)
   stripe_session_id String?           @unique
+  cancel_token      String?           @unique // lien secret envoyé au client pour annuler
+  cancelled_at      DateTime?
+  refunded_at       DateTime?
   created_at        DateTime          @default(now())
 
   @@map("reservation")

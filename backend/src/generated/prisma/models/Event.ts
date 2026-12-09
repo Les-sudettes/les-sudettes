@@ -30,12 +30,14 @@ export type EventAvgAggregateOutputType = {
   id_event: number | null
   price: number | null
   nbr_place: number | null
+  min_participants: number | null
 }
 
 export type EventSumAggregateOutputType = {
   id_event: number | null
   price: number | null
   nbr_place: number | null
+  min_participants: number | null
 }
 
 export type EventMinAggregateOutputType = {
@@ -51,6 +53,8 @@ export type EventMinAggregateOutputType = {
   description: string | null
   lieu: string | null
   nbr_place: number | null
+  min_participants: number | null
+  cancel_reason: string | null
   level: string | null
   created_at: Date | null
 }
@@ -68,6 +72,8 @@ export type EventMaxAggregateOutputType = {
   description: string | null
   lieu: string | null
   nbr_place: number | null
+  min_participants: number | null
+  cancel_reason: string | null
   level: string | null
   created_at: Date | null
 }
@@ -85,6 +91,8 @@ export type EventCountAggregateOutputType = {
   description: number
   lieu: number
   nbr_place: number
+  min_participants: number
+  cancel_reason: number
   level: number
   created_at: number
   _all: number
@@ -95,12 +103,14 @@ export type EventAvgAggregateInputType = {
   id_event?: true
   price?: true
   nbr_place?: true
+  min_participants?: true
 }
 
 export type EventSumAggregateInputType = {
   id_event?: true
   price?: true
   nbr_place?: true
+  min_participants?: true
 }
 
 export type EventMinAggregateInputType = {
@@ -116,6 +126,8 @@ export type EventMinAggregateInputType = {
   description?: true
   lieu?: true
   nbr_place?: true
+  min_participants?: true
+  cancel_reason?: true
   level?: true
   created_at?: true
 }
@@ -133,6 +145,8 @@ export type EventMaxAggregateInputType = {
   description?: true
   lieu?: true
   nbr_place?: true
+  min_participants?: true
+  cancel_reason?: true
   level?: true
   created_at?: true
 }
@@ -150,6 +164,8 @@ export type EventCountAggregateInputType = {
   description?: true
   lieu?: true
   nbr_place?: true
+  min_participants?: true
+  cancel_reason?: true
   level?: true
   created_at?: true
   _all?: true
@@ -254,6 +270,8 @@ export type EventGroupByOutputType = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants: number
+  cancel_reason: string | null
   level: string | null
   created_at: Date
   _count: EventCountAggregateOutputType | null
@@ -294,6 +312,8 @@ export type EventWhereInput = {
   description?: Prisma.StringFilter<"Event"> | string
   lieu?: Prisma.StringFilter<"Event"> | string
   nbr_place?: Prisma.IntFilter<"Event"> | number
+  min_participants?: Prisma.IntFilter<"Event"> | number
+  cancel_reason?: Prisma.StringNullableFilter<"Event"> | string | null
   level?: Prisma.StringNullableFilter<"Event"> | string | null
   created_at?: Prisma.DateTimeFilter<"Event"> | Date | string
   reservations?: Prisma.ReservationListRelationFilter
@@ -313,6 +333,8 @@ export type EventOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
+  cancel_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   reservations?: Prisma.ReservationOrderByRelationAggregateInput
@@ -335,6 +357,8 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Event"> | string
   lieu?: Prisma.StringFilter<"Event"> | string
   nbr_place?: Prisma.IntFilter<"Event"> | number
+  min_participants?: Prisma.IntFilter<"Event"> | number
+  cancel_reason?: Prisma.StringNullableFilter<"Event"> | string | null
   level?: Prisma.StringNullableFilter<"Event"> | string | null
   created_at?: Prisma.DateTimeFilter<"Event"> | Date | string
   reservations?: Prisma.ReservationListRelationFilter
@@ -354,6 +378,8 @@ export type EventOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
+  cancel_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   _count?: Prisma.EventCountOrderByAggregateInput
@@ -379,6 +405,8 @@ export type EventScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Event"> | string
   lieu?: Prisma.StringWithAggregatesFilter<"Event"> | string
   nbr_place?: Prisma.IntWithAggregatesFilter<"Event"> | number
+  min_participants?: Prisma.IntWithAggregatesFilter<"Event"> | number
+  cancel_reason?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   level?: Prisma.StringNullableWithAggregatesFilter<"Event"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Event"> | Date | string
 }
@@ -395,6 +423,8 @@ export type EventCreateInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   reservations?: Prisma.ReservationCreateNestedManyWithoutEventInput
@@ -414,6 +444,8 @@ export type EventUncheckedCreateInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutEventInput
@@ -432,6 +464,8 @@ export type EventUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.ReservationUpdateManyWithoutEventNestedInput
@@ -451,6 +485,8 @@ export type EventUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutEventNestedInput
@@ -470,6 +506,8 @@ export type EventCreateManyInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
 }
@@ -486,6 +524,8 @@ export type EventUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -503,6 +543,8 @@ export type EventUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -520,6 +562,8 @@ export type EventCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
+  cancel_reason?: Prisma.SortOrder
   level?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -528,6 +572,7 @@ export type EventAvgOrderByAggregateInput = {
   id_event?: Prisma.SortOrder
   price?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
 }
 
 export type EventMaxOrderByAggregateInput = {
@@ -543,6 +588,8 @@ export type EventMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
+  cancel_reason?: Prisma.SortOrder
   level?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -560,6 +607,8 @@ export type EventMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   lieu?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
+  cancel_reason?: Prisma.SortOrder
   level?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
 }
@@ -568,6 +617,7 @@ export type EventSumOrderByAggregateInput = {
   id_event?: Prisma.SortOrder
   price?: Prisma.SortOrder
   nbr_place?: Prisma.SortOrder
+  min_participants?: Prisma.SortOrder
 }
 
 export type EventScalarRelationFilter = {
@@ -634,6 +684,8 @@ export type EventCreateWithoutReservationsInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   photos?: Prisma.GalleryPhotoCreateNestedManyWithoutEventInput
@@ -652,6 +704,8 @@ export type EventUncheckedCreateWithoutReservationsInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   photos?: Prisma.GalleryPhotoUncheckedCreateNestedManyWithoutEventInput
@@ -685,6 +739,8 @@ export type EventUpdateWithoutReservationsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.GalleryPhotoUpdateManyWithoutEventNestedInput
@@ -703,6 +759,8 @@ export type EventUncheckedUpdateWithoutReservationsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   photos?: Prisma.GalleryPhotoUncheckedUpdateManyWithoutEventNestedInput
@@ -720,6 +778,8 @@ export type EventCreateWithoutPhotosInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   reservations?: Prisma.ReservationCreateNestedManyWithoutEventInput
@@ -738,6 +798,8 @@ export type EventUncheckedCreateWithoutPhotosInput = {
   description: string
   lieu: string
   nbr_place: number
+  min_participants?: number
+  cancel_reason?: string | null
   level?: string | null
   created_at?: Date | string
   reservations?: Prisma.ReservationUncheckedCreateNestedManyWithoutEventInput
@@ -771,6 +833,8 @@ export type EventUpdateWithoutPhotosInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.ReservationUpdateManyWithoutEventNestedInput
@@ -789,6 +853,8 @@ export type EventUncheckedUpdateWithoutPhotosInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   lieu?: Prisma.StringFieldUpdateOperationsInput | string
   nbr_place?: Prisma.IntFieldUpdateOperationsInput | number
+  min_participants?: Prisma.IntFieldUpdateOperationsInput | number
+  cancel_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.ReservationUncheckedUpdateManyWithoutEventNestedInput
@@ -847,6 +913,8 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   description?: boolean
   lieu?: boolean
   nbr_place?: boolean
+  min_participants?: boolean
+  cancel_reason?: boolean
   level?: boolean
   created_at?: boolean
   reservations?: boolean | Prisma.Event$reservationsArgs<ExtArgs>
@@ -867,6 +935,8 @@ export type EventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   lieu?: boolean
   nbr_place?: boolean
+  min_participants?: boolean
+  cancel_reason?: boolean
   level?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["event"]>
@@ -884,6 +954,8 @@ export type EventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   lieu?: boolean
   nbr_place?: boolean
+  min_participants?: boolean
+  cancel_reason?: boolean
   level?: boolean
   created_at?: boolean
 }, ExtArgs["result"]["event"]>
@@ -901,11 +973,13 @@ export type EventSelectScalar = {
   description?: boolean
   lieu?: boolean
   nbr_place?: boolean
+  min_participants?: boolean
+  cancel_reason?: boolean
   level?: boolean
   created_at?: boolean
 }
 
-export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_event" | "title" | "slug" | "start_at" | "end_at" | "price" | "image" | "status" | "category" | "description" | "lieu" | "nbr_place" | "level" | "created_at", ExtArgs["result"]["event"]>
+export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_event" | "title" | "slug" | "start_at" | "end_at" | "price" | "image" | "status" | "category" | "description" | "lieu" | "nbr_place" | "min_participants" | "cancel_reason" | "level" | "created_at", ExtArgs["result"]["event"]>
 export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reservations?: boolean | Prisma.Event$reservationsArgs<ExtArgs>
   photos?: boolean | Prisma.Event$photosArgs<ExtArgs>
@@ -933,6 +1007,8 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     description: string
     lieu: string
     nbr_place: number
+    min_participants: number
+    cancel_reason: string | null
     level: string | null
     created_at: Date
   }, ExtArgs["result"]["event"]>
@@ -1372,6 +1448,8 @@ export interface EventFieldRefs {
   readonly description: Prisma.FieldRef<"Event", 'String'>
   readonly lieu: Prisma.FieldRef<"Event", 'String'>
   readonly nbr_place: Prisma.FieldRef<"Event", 'Int'>
+  readonly min_participants: Prisma.FieldRef<"Event", 'Int'>
+  readonly cancel_reason: Prisma.FieldRef<"Event", 'String'>
   readonly level: Prisma.FieldRef<"Event", 'String'>
   readonly created_at: Prisma.FieldRef<"Event", 'DateTime'>
 }
